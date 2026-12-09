@@ -1,0 +1,6 @@
+dependencies:
+  espressif/es8311: "^1.0.0"
+  espressif/es7210: "^1.0.0"
+  espressif/esp_lcd_axs15231b: "^1.0.1"
+  lvgl/lvgl: "~8.4.0"
+  espressif/esp_websocket_client: "^1.4.0"

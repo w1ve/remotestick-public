@@ -1,0 +1,51 @@
+# RemoteStick firmware
+
+The stick firmware: Waveshare ESP32-S3-Touch-LCD-3.49, ESP-IDF 5.3 through PlatformIO,
+LVGL 8. It shows the radio's controls and meters, plays the station's audio and sends voice
+and CW back.
+
+**License: MIT** (see `LICENSE`). Fork it, test it, add to it.
+
+## Build
+
+```sh
+python -m platformio run -e remotestick
+python -m platformio run -e remotestick -t upload --upload-port COM15
+```
+
+`.pio/` and `managed_components/` are build output and are not in the repository. The first
+build downloads the components listed in `dependencies.lock`.
+
+Flashing at 921600 baud needs esptool 5.x. `platformio.ini` calls `python -m esptool`
+directly, because the esptool 4.5.1 that PlatformIO ships drops the S3 USB-JTAG link in the
+middle of a write.
+
+## What it talks to
+
+The stick is an RSP client. See `protocol/RSP-v0.md`. It connects to a relay server with an
+account key, then shows the radio and carries Opus audio both ways.
+
+The relay host has a build default in `src/store.h` (`RELAY_DEFAULT_HOST`). The setup page
+overrides it, so a stick can point at any relay.
+
+## Hardware notes
+
+- Backlight is PWM on GPIO42, active low. Panel reset stays on GPIO21; using the expander
+  gave a black screen.
+- Auto-orientation comes from the QMI8658 IMU, on the X axis.
+- Mic gain uses the ES7210 analog PGA.
+- Free internal heap at boot is about 37 KB. Watch it before you add a feature.
+
+## Third-party code
+
+- `components/micro-opus/` is a vendored copy of
+  [esphome-libs/micro-opus](https://github.com/esphome-libs/micro-opus), which is Opus
+  (BSD-3, Xiph.Org). The MIT license of this repository does not replace those notices. Keep
+  the copyright headers in the source files.
+- `components/mumble/` is the Mumble voice client. Files that carry their own copyright
+  notice keep it.
+
+## Be careful
+
+The firmware keys a real transmitter. It comes with no warranty. Check your radio's transmit
+timeout, and never leave a station unattended while it can transmit.
