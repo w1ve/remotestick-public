@@ -1,0 +1,4 @@
+# never commit keys or private notes
+.secrets/
+*-PASSWORD.txt
+*.log
