@@ -1,0 +1,35 @@
+# RemoteStick: license
+
+Copyright (c) 2026 Gerry Hull, W1VE. All rights reserved.
+
+This repository has three parts. `LICENSING.md` gives the full map.
+
+## 1. Open source part (MIT)
+
+- `protocol/`: the RemoteStick Protocol document.
+- `firmware/`: the RemoteStick stick firmware.
+
+Each of those folders holds the full MIT text.
+
+## 2. Open source part (GPL-3.0-only)
+
+- `ft8-sidecar/`: the `rs-ft8` modem program.
+
+It holds the full GPL-3.0 text. It is a separate program: the station agent talks to it
+over a local socket and does not link it. The protocol document for that socket is in
+`protocol/` under the MIT terms above.
+
+## 3. Proprietary part (closed)
+
+- `relay/`: the relay server.
+- `station/`: the station agent, tray app, control panel and installer.
+- Everything else in this repository that is not in part 1 or part 2.
+
+You may not copy, modify, merge, publish, distribute, sublicense or sell the proprietary
+part, in whole or in part, without written permission from the copyright holder. The
+proprietary part is confidential. Holding a copy grants no rights.
+
+## 4. No warranty
+
+The proprietary part is supplied as is, with no warranty of any kind. The open source parts
+are supplied under their own terms in their own folders.
