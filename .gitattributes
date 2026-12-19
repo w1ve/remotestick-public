@@ -1,0 +1,6 @@
+# Store LF in the repository. Check out LF for shell scripts, CRLF for Windows scripts.
+# Without this, `git checkout` turns dev.sh into a CRLF file, and it then fails on macpro.
+* text=auto
+*.sh   text eol=lf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
